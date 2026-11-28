@@ -171,7 +171,7 @@ public class HUD : MonoBehaviour
         stateText = MakeText(canvasObject.transform, "Player state: Idle", 26, TextAnchor.LowerLeft,
                              new Vector2(0f, 0f), new Vector2(40f, 75f), new Color(0.75f, 0.9f, 1f));
         controlsText = MakeText(canvasObject.transform,
-                                "WASD move   Space jump   Right mouse look   F2 rebind jump   F3 show state",
+                                "WASD move   Space jump   Right mouse look   F2 rebind jump   F3 show state   R restart",
                                 22, TextAnchor.LowerLeft, new Vector2(0f, 0f), new Vector2(40f, 35f),
                                 new Color(1f, 1f, 1f, 0.7f));
     }

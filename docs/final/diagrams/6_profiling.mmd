@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Open SampleScene"]) --> B["Select a cannon (Spawner)<br/>Mode = Stress Test, 400 balls / second"]
+    B --> C{"Which run?"}
+    C -- "Before" --> D["Untick Use Pooling<br/>(Instantiate + Destroy every ball)"]
+    C -- "After" --> E["Tick Use Pooling<br/>(reuse up to 500 balls)"]
+    D --> F["Open Profiler (Ctrl+7)<br/>Record ~20 s of Play mode"]
+    E --> F
+    F --> G["Read: CPU frame time (ms),<br/>GC Alloc per frame,<br/>Instantiate calls, spikes"]
+    G --> H["Screenshot the graph +<br/>Hierarchy view of the frame"]
+    H --> I{"Both runs captured?"}
+    I -- "no" --> C
+    I -- "yes" --> J(["Compare in a table:<br/>before vs after"])

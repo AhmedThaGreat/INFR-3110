@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant P as Player
+    participant C as Coin (Pickup)
+    participant GM as GameManager
+    participant DLL as C++ DLL
+    participant E as GameEvents
+    participant H as HUD
+    participant A as Achievements
+    participant S as AudioManager
+    P->>C: walks into trigger
+    C->>GM: AddScore(1) / AddTreasure(1)
+    GM->>DLL: RegisterCoin(Time.time)
+    DLL-->>GM: combo multiplier (x1 to x5)
+    GM->>E: RaiseScoreChanged / RaiseComboChanged / RaiseTreasureChanged
+    C->>E: RaisePickupCollected(Coin, position)
+    E-->>H: update score, treasure, combo text
+    E-->>A: count coins, check "First Doubloon"
+    E-->>S: play coin sound
+    C->>C: Owner.ReturnPickup(this) - back to the pool
+    Note over GM,S: GameManager never references the HUD, audio or achievements

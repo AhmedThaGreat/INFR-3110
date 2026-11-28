@@ -1,0 +1,26 @@
+flowchart LR
+    subgraph RAISE["Announcers (call GameEvents.RaiseX)"]
+        GM["GameManager<br/>score, treasure, combo,<br/>health, damage, death, win"]
+        PK["Pickup<br/>PickupCollected"]
+        CN["Cannon (ObjectSpawner)<br/>CannonFired"]
+        PSM1["PlayerStateMachine<br/>PlayerStateChanged"]
+        ACH1["Achievements<br/>AchievementUnlocked"]
+    end
+    EV{{"GameEvents<br/>(static event hub - the SUBJECT)"}}
+    subgraph LISTEN["Listeners (subscribe in OnEnable, unsubscribe in OnDisable)"]
+        HUD["HUD<br/>score, treasure, hearts,<br/>combo, toasts, win/lose"]
+        AU["AudioManager<br/>sound effects + music"]
+        ACH2["Achievements<br/>progress tracking"]
+        TC["TreasureChest<br/>glows on unlock, opens on win"]
+        PSM2["PlayerStateMachine<br/>Hurt / Death / Victory"]
+    end
+    GM --> EV
+    PK --> EV
+    CN --> EV
+    PSM1 --> EV
+    ACH1 --> EV
+    EV --> HUD
+    EV --> AU
+    EV --> ACH2
+    EV --> TC
+    EV --> PSM2

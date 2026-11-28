@@ -1,0 +1,25 @@
+stateDiagram-v2
+    direction LR
+    [*] --> Normal
+    state "Normal play (CanMove = true)" as Normal {
+        [*] --> Idle
+        Idle --> Run : moving
+        Run --> Idle : stopped
+        Idle --> Jump : left the ground
+        Run --> Jump : left the ground
+        Jump --> Idle : landed
+    }
+    Normal --> Hurt : PlayerDamaged event
+    Hurt --> Hurt : hit again (restart stun)
+    Hurt --> Normal : stun 0.6 s ends
+    Normal --> Death : PlayerDied event
+    Hurt --> Death : PlayerDied event
+    Normal --> Victory : GameWon event
+    Death --> [*] : press R
+    Victory --> [*] : press R
+    note right of Hurt
+        Enter() = CanMove false + knockback
+        Every state plays the Animator clip
+        with the same name (Idle, Run, Jump,
+        Hurt, Death, Victory)
+    end note

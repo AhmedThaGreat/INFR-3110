@@ -1,0 +1,54 @@
+classDiagram
+    direction LR
+    class SimplePool~T~ {
+        -T prefab
+        -Transform parent
+        -int maxSize
+        -List~T~ items
+        +int TotalCreated
+        +int CountActive
+        +Get(position, rotation) T
+        +Release(item)
+        +Prewarm(count)
+    }
+    class ObjectSpawner {
+        <<Cannon>>
+        +SpawnedBall ballPrefab
+        +bool usePooling
+        +float flightTime
+        +float fireInterval
+        -FireBall()
+        +BallFinished(ball)
+    }
+    class SpawnedBall {
+        +Launch(velocity, owner, target, damage)
+        -Finish()
+    }
+    class PickupFactory {
+        <<Factory>>
+        +int coinWeight
+        +int gemWeight
+        +int powerUpWeight
+        +CreatePickup(type, position) Pickup
+        +CreateRandomPickup(position) Pickup
+        +ReturnPickup(pickup)
+    }
+    class PickupSpawner {
+        +int maxActivePickups
+        -SpawnOne()
+    }
+    class Pickup {
+        <<abstract>>
+        +PickupType Type
+        +PickupFactory Owner
+    }
+    ObjectSpawner "1" *-- "1" SimplePool~T~ : owns (T = SpawnedBall)
+    PickupFactory "1" *-- "3" SimplePool~T~ : one per type (T = Pickup)
+    SimplePool~T~ o-- SpawnedBall : reuses
+    SimplePool~T~ o-- Pickup : reuses
+    SpawnedBall --> ObjectSpawner : BallFinished()
+    PickupSpawner --> PickupFactory : CreateRandomPickup()
+    Pickup --> PickupFactory : ReturnPickup()
+    Pickup <|-- Coin
+    Pickup <|-- Gem
+    Pickup <|-- PowerUp

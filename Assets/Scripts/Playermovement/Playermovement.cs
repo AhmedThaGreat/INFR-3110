@@ -11,9 +11,10 @@ using UnityEngine;
 //  - Hazards now cost a heart instead of instantly losing the game.
 public class PlayerMovement : MonoBehaviour
 {
-    public float moveSpeed = 6f;    // how fast the player walks
-    public float jumpForce = 8f;    // how high the player jumps
-    public float gravity = -20f;    // how strongly gravity pulls down
+    public float moveSpeed = 5f;    // running speed in metres per second (a jog is about 5 m/s)
+    [Tooltip("Jump HEIGHT in metres (Earth-like: about 1.2 m)")]
+    public float jumpForce = 1.2f;  // how high the player jumps, in metres
+    public float gravity = -9.81f;  // Earth's gravity in m/s^2
     public float turnSpeed = 12f;   // how fast the character turns to face its direction
     public Transform cameraTransform; // leave empty to use the Main Camera
     public float fallLimit = -15f;  // falling below this height costs a heart and respawns

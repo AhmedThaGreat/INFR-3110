@@ -1,0 +1,19 @@
+flowchart TD
+    A(["Cannon fires / Spawner needs a pickup"]) --> B{"Use Pooling ticked?"}
+    B -- "no (before)" --> X["Instantiate a NEW object"]
+    X --> X2["...later Destroy it<br/>(garbage collector cleans up = spikes)"]
+    B -- "yes (after)" --> C["Pool.Get(position)"]
+    C --> D{"Any object in the list<br/>that is turned OFF?"}
+    D -- "yes" --> E["Move it into place,<br/>SetActive(true), hand it back"]
+    D -- "no" --> F{"List smaller than max size?"}
+    F -- "yes" --> G["Instantiate ONE new object,<br/>add it to the list"]
+    F -- "no" --> H["Return nothing<br/>(pool is full)"]
+    E --> I(["Object is used in the game"])
+    G --> I
+    I --> J["Ball lands / pickup collected"]
+    J --> K["Pool.Release: SetActive(false)<br/>NOT destroyed, waits to be reused"]
+    K -.-> D
+    classDef bad fill:#F7C6C0,stroke:#A33,color:#3B2A14
+    classDef good fill:#CDE7EF,stroke:#0B4A66,color:#3B2A14
+    class X,X2 bad
+    class E,K good
