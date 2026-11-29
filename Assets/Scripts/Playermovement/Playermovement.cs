@@ -147,11 +147,24 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    // A coroutine: temporarily raises moveSpeed, waits, then lowers it back.
+    // Speed boost from the rum. Boosts do NOT stack: drinking another rum while
+    // boosted just restarts the timer, so speed can never keep climbing.
+    private bool boosted = false;
+    private float boostEndTime;
+
+    // A coroutine: raises moveSpeed, waits until the timer runs out, then lowers it back.
     public System.Collections.IEnumerator SpeedBoost(float amount, float duration)
     {
+        boostEndTime = Time.time + duration;   // (re)start the timer
+        if (boosted) yield break;              // already boosted: the timer refresh is enough
+
+        boosted = true;
         moveSpeed += amount;
-        yield return new WaitForSeconds(duration);
+        while (Time.time < boostEndTime)
+        {
+            yield return null;                 // wait one frame, check again
+        }
         moveSpeed -= amount;
+        boosted = false;
     }
 }

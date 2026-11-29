@@ -29,6 +29,7 @@ public class ObjectSpawner : MonoBehaviour
     public float fireInterval = 2.5f;   // seconds between shots
     public float range = 25f;           // only fires when the player is this close
     public int damage = 1;
+    public float safeStartTime = 3f;    // seconds after the level (re)starts before this cannon may fire
 
     [Header("Stress test mode (profiling only)")]
     public float spawnsPerSecond = 400f;
@@ -44,9 +45,13 @@ public class ObjectSpawner : MonoBehaviour
     private SimplePool<SpawnedBall> pool;
     private Transform ballHolder;
     private float spawnTimer = 0f;
+    private float canFireAfter;         // Time.time when the safe start ends
 
     void Start()
     {
+        // Safe start: give the player a moment to move after spawning or pressing R.
+        canFireAfter = Time.time + safeStartTime;
+
         // Each cannon gets its own pool, so every cannon's balls are grouped under its name.
         ballHolder = new GameObject(name + " Balls").transform;
         pool = new SimplePool<SpawnedBall>(ballPrefab, ballHolder, maxPoolSize);
@@ -80,6 +85,7 @@ public class ObjectSpawner : MonoBehaviour
         if (mode == CannonMode.Gameplay)
         {
             if (direction.magnitude > range) return;   // player is too far away
+            if (Time.time < canFireAfter) return;      // still in the safe start
 
             spawnTimer += Time.deltaTime;
             if (spawnTimer >= fireInterval)

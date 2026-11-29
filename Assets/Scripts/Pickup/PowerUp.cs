@@ -11,7 +11,7 @@ public class PowerUp : Pickup
     // POLYMORPHISM: one method name (Collect), a different behaviour.
     protected override void Collect(GameObject player)
     {
-        GameEvents.RaiseMessage("Power-up! Speed boost for " + boostDuration.ToString("0") + " seconds");
+        GameEvents.RaiseMessage("Rum! Speed boost for " + boostDuration.ToString("0") + " seconds");
 
         PlayerMovement movement = player.GetComponent<PlayerMovement>();
         if (movement != null)
