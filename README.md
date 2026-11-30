@@ -9,6 +9,7 @@
 - **Build (Windows 10+):** [Release v2.0-final](https://github.com/AhmedThaGreat/INFR-3110/releases/tag/v2.0-final): download `CoinCollector_v2.0.zip`
 - **Presentation video (unlisted, captioned):** [Watch on YouTube](https://youtu.be/0bb5cA92qEo)
 - **Earlier write-ups:** [Check-in](CHECKIN.md) · [Profiling lab](docs/lab-profiling/)
+- - **Final Presentation video (unlisted):** [Watch on YouTube](https://youtu.be/0bb5cA92qEo)
 
 ## The game
 
@@ -93,12 +94,11 @@ I am a 3D artist, not a strong programmer, so **most of the C# and C++ code was 
 with Claude's help**, starting from my own flowchart plans of how each system should
 behave. Claude also:
 
-- explained each pattern to me so I can present and answer questions on it
 - helped tune gameplay values and track down bugs during play tests
-- drafted the diagrams and the wording of this README and the report for me to check and edit
-- operated the Unity Editor on my computer at my request, with me supervising, to sculpt and paint the terrain and wire up components in the Inspector
+- Helped me edit my README, and create it, such as Diagrams and tables.
+- Helped me keep a scheduled plan for completing my tasks.
+- Helped me break down issues, such as crashes and bug fixes in code.
 
-The game design, level layout, play testing and final decisions are mine.
 
 ### Lab and course materials
 
