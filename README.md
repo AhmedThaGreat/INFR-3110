@@ -93,12 +93,11 @@ I am a 3D artist, not a strong programmer, so **most of the C# and C++ code was 
 with Claude's help**, starting from my own flowchart plans of how each system should
 behave. Claude also:
 
-- explained each pattern to me so I can present and answer questions on it
 - helped tune gameplay values and track down bugs during play tests
-- drafted the diagrams and the wording of this README and the report for me to check and edit
-- operated the Unity Editor on my computer at my request, with me supervising, to sculpt and paint the terrain and wire up components in the Inspector
+- Helped me edit my README, and create it, such as Diagrams and tables.
+- Helped me keep a scheduled plan for completing my tasks.
+- Helped me break down issues, such as crashes and bug fixes in code.
 
-The game design, level layout, play testing and final decisions are mine.
 
 ### Lab and course materials
 
