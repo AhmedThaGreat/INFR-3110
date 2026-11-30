@@ -9,6 +9,7 @@
 - **Build (Windows 10+):** [Release v2.0-final](https://github.com/AhmedThaGreat/INFR-3110/releases/tag/v2.0-final): download `CoinCollector_v2.0.zip`
 - **Presentation video (unlisted, captioned):** **TODO: paste YouTube link here**
 - **Earlier write-ups:** [Check-in](CHECKIN.md) · [Profiling lab](docs/lab-profiling/)
+- - **Presentation video (unlisted, captioned):** [Watch on YouTube](https://youtu.be/0bb5cA92qEo)
 
 ## The game
 
