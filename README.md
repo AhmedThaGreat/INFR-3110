@@ -98,6 +98,8 @@ behave. Claude also:
 - Helped me edit my README, and create it, such as Diagrams and tables.
 - Helped me keep a scheduled plan for completing my tasks.
 - Helped me break down issues, such as crashes and bug fixes in code.
+- Helped me create Code, but left out the values for me to add in on my own.
+
 
 
 ### Lab and course materials
