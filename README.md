@@ -118,7 +118,7 @@ behave. Claude also:
 | Skull coin, gem and treasure chest models and textures | **Original** (Ahmed Mounib) | Blender + Substance Painter |
 | Captain Barbarossa character and animations | **TODO: Quaternius + [link](https://poly.pizza/m/sN18LyyHAU)**
 | Environment models (palm tree, boulders, bushes, grass, starfish, cannons, cannonball, dock, rum bottle) | **Original**: (Ahmed Mounib) |
-| Spike traps | **Original** (Ahmed Mounib) |
+| Spike traps | **Original** (Ahmed Mounib) | Blender + Substance Painter
 | Stylized sand, wet sand and grass textures | **Original** (Ahmed Mounib) |
 | Pirate Sky skybox |  **Original** (Ahmed Mounib)
 | Unity Manual and Scripting API | [docs.unity3d.com](https://docs.unity3d.com/) | Reference |
