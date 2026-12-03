@@ -98,6 +98,7 @@ behave. Claude also:
 - Helped me edit my README, and create it, such as Diagrams and tables.
 - Helped me keep a scheduled plan for completing my tasks.
 - Helped me break down issues, such as crashes and bug fixes in code.
+- 
 
 
 ### Lab and course materials
@@ -115,13 +116,14 @@ behave. Claude also:
 | Unity 6, URP, Terrain tools, built-in primitives and shaders | Unity Technologies | Used as provided |
 | `LegacyRuntime.ttf` font (HUD) | Unity built-in | Used as provided |
 | Skull coin, gem and treasure chest models and textures | **Original** (Ahmed Mounib) | Blender + Substance Painter |
-| Captain Barbarossa character and animations | **TODO: creator + link** | **TODO: licence** |
-| Environment models (palm tree, boulders, bushes, grass, starfish, cannons, cannonball, dock, rum bottle) | **TODO: creator + link** | **TODO: licence** |
-| Spike traps | **TODO: creator + link** | **TODO: licence** |
-| Stylized sand, wet sand and grass textures | **TODO: creator + link** | **TODO: licence** |
-| Pirate Sky skybox | **TODO: creator + link** | **TODO: licence** |
-| Music and sound effects | **TODO: creator + link** | **TODO: licence** |
+| Captain Barbarossa character and animations | **TODO: Quaternius + [link](https://poly.pizza/m/sN18LyyHAU)**
+| Environment models (palm tree, boulders, bushes, grass, starfish, cannons, cannonball, dock, rum bottle) | **Original**: (Ahmed Mounib) |
+| Spike traps | **Original** (Ahmed Mounib) |
+| Stylized sand, wet sand and grass textures | **Original** (Ahmed Mounib) |
+| Pirate Sky skybox |  **Original** (Ahmed Mounib)
 | Unity Manual and Scripting API | [docs.unity3d.com](https://docs.unity3d.com/) | Reference |
+
+**Audio:** AudioManager is set up as a Singleton that listens to game events, but no audio clips are included in this current version.
 
 ## How to run
 
