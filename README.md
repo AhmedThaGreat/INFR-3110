@@ -115,10 +115,11 @@ behave. Claude also:
 | Unity 6, URP, Terrain tools, built-in primitives and shaders | Unity Technologies | Used as provided |
 | `LegacyRuntime.ttf` font (HUD) | Unity built-in | Used as provided |
 | Skull coin, gem and treasure chest models and textures | **Original** (Ahmed Mounib) | Blender |
-| Captain Barbarossa character and animations | **TODO: Quaternius + [link](https://poly.pizza/m/sN18LyyHAU)**
+| Captain Barbarossa character and animations | Quaternius + [link](https://poly.pizza/m/sN18LyyHAU)**
 | Environment models (palm tree, boulders, bushes, grass, starfish, cannons, cannonball, dock, rum bottle) | **Original**: (Ahmed Mounib) | Blender |
 | Spike traps | **Original** (Ahmed Mounib) | Blender |
 | Stylized sand, wet sand and grass textures | **Original** (Ahmed Mounib) | Substance Designer |
+| Object Spawner.cs | https://www.youtube.com/watch?v=IvT8hjy6q4o + AI |
 | Unity Manual and Scripting API | [docs.unity3d.com](https://docs.unity3d.com/) | Reference |
 
 **Audio:** AudioManager is set up as a Singleton that listens to game events, but no audio clips are included in this current version.
